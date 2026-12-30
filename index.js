@@ -13,7 +13,7 @@ const multer = require('multer');
 const upload = multer({ storage: multer.memoryStorage() }); // 메모리에 파일을 저장
 const fs = require('fs');
 const path = require('path');
-const { applyVenueHomepagePreference } = require('./client/src/utils/venueHomepage');
+const { applyVenueHomepagePreference } = require('./client/src/utils/venueHomepage.cjs');
 
 const app = express();
 const apiRouter = express.Router();

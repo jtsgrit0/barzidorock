@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { applyVenueHomepagePreference } = require('../client/src/utils/venueHomepage');
+const { applyVenueHomepagePreference } = require('../client/src/utils/venueHomepage.cjs');
 const preferences = require('../client/src/utils/venueHomepagePreferences.json');
 const venues = require('../client/public/venues.json');
 
