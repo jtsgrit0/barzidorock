@@ -1,3 +1,5 @@
+import { applyVenueHomepagePreference } from './venueHomepage';
+
 const API_FALLBACK = 'https://barzidorock.vercel.app';
 
 const isGitHubPagesHost = () => (
@@ -45,7 +47,7 @@ export const fetchVenues = async () => {
       if (!Array.isArray(data)) {
         throw new Error(`Invalid venues data from ${url}`);
       }
-      return data;
+      return data.map(applyVenueHomepagePreference);
     } catch (error) {
       lastError = error;
       console.warn(`fetchVenues: failed to load from ${url}`, error);

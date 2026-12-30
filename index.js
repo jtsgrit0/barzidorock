@@ -13,6 +13,7 @@ const multer = require('multer');
 const upload = multer({ storage: multer.memoryStorage() }); // 메모리에 파일을 저장
 const fs = require('fs');
 const path = require('path');
+const { applyVenueHomepagePreference } = require('./client/src/utils/venueHomepage');
 
 const app = express();
 const apiRouter = express.Router();
@@ -189,7 +190,7 @@ apiRouter.get('/venues', (req, res) => {
   try {
     const venuesPath = path.join(process.cwd(), 'client', 'public', 'venues.json');
     const venuesData = JSON.parse(fs.readFileSync(venuesPath, 'utf8'));
-    res.json(venuesData);
+    res.json(venuesData.map(applyVenueHomepagePreference));
   } catch (error) {
     console.error('❌ [venues] 공연장 데이터 로드 오류:', error);
     res.status(500).json({ error: 'Failed to load venues data', details: error.message });
