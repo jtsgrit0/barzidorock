@@ -1,6 +1,4 @@
-import venueHomepage from './venueHomepage.cjs';
-
-const { applyVenueHomepagePreference } = venueHomepage;
+import { applyVenueHomepagePreference } from './venueHomepage.js';
 
 const API_FALLBACK = 'https://barzidorock.vercel.app';
 
